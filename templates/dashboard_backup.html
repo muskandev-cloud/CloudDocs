@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud Document Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        header {
+            background: #172554;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        .logout {
+            background: #dc2626;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #38bdf8;
+        }
+
+        .card p {
+            color: #cbd5e1;
+        }
+
+        .upload {
+            margin-top: 30px;
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .upload h3 {
+            color: #38bdf8;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>CloudDocs</h2>
+    <a href="/logout" class="logout">Logout</a>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Welcome to Your Dashboard!</h1>
+        <p>Manage your documents securely in the cloud.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+    <h3>My Documents</h3>
+    <p>View and manage your documents.</p>
+
+    <a href="{{ url_for('my_documents') }}"
+       style="display:inline-block; padding:10px 15px;
+       background:#1d3557; color:white;
+       text-decoration:none; border-radius:5px;">
+        View My Documents
+    </a>
+</div>
+
+        <div class="card">
+            <h3>Upload Documents</h3>
+            <p>Upload your files to cloud storage.</p>
+        </div>
+        
+        
+
+        <div class="card">
+            <h3>Secure Storage</h3>
+            <p>Your documents will be stored securely.</p>
+        </div>
+
+    </div>
+
+    <div class="upload">
+    <h3>Document Upload</h3>
+    <p>Select a document to upload securely to AWS S3.</p>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data"
+      onsubmit="alert('Upload form is submitting!')">
+        <input type="file" name="file" required>
+        <br><br>
+        <button type="submit">Upload Document</button>
+    </form>
+</div>
+
+</div>
+
+</body>
+</html>
